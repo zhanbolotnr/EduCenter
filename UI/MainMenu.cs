@@ -1,0 +1,65 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace EduCenter.UI
+{
+        public class MainMenu
+    {
+        private readonly GroupMenu _groupMenu;
+        private readonly StudentMenu _studentMenu;
+
+        public MainMenu(GroupMenu groupMenu, StudentMenu studentMenu)
+        {
+            _groupMenu = groupMenu;
+            _studentMenu = studentMenu;
+        }
+
+
+        public async Task RunAsync()
+            {
+                while (true)
+                {
+                    Console.WriteLine();
+                    Console.WriteLine("=== Учебный центр ===");
+                    Console.WriteLine("1. Группы");
+                    Console.WriteLine("2. Студенты");
+                    Console.WriteLine("3. Оплаты");
+                    Console.WriteLine("4. Отчёты");
+                    Console.WriteLine("0. Выход");
+
+                    int choice = ConsoleHelper.ReadInt("Выберите пункт: ");
+
+                    try
+                    {
+                        switch (choice)
+                        {
+                        case 1:
+                            await _groupMenu.RunAsync();
+                            break;
+                        case 2:
+                            await _studentMenu.RunAsync();
+                            break;
+                        case 3:
+                            Console.WriteLine("Оплаты: в разработке");
+                            break;
+                        case 4:
+                            Console.WriteLine("Отчёты: в разработке");
+                            break;
+
+                        case 0:
+                                return;   // выход из RunAsync, программа закончится
+
+                            default:
+                                Console.WriteLine("Нет такого пункта");
+                                break;
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"Непредвиденная ошибка: {ex.Message}");
+                    }
+                } 
+            }
+        }
+}
