@@ -26,22 +26,22 @@ namespace EduCenter.Repositories
         {
             if (!File.Exists(_filePath))
                 return new List<T>();
-                          //если файла нет — вернуть пустой список
+                          
 
             string json = await 
                 File.ReadAllTextAsync(_filePath);  
-                          //прочитать текст из файла
+                          
 
             return
                 JsonSerializer.Deserialize<List<T>>(json, Options)
                 ??new List<T>();
-                          //превратить текст в список и вернуть
+                         
         }
         private async Task SaveAsync(List<T> items)
         {
-            Directory.CreateDirectory("data");  // создать папку data
+            Directory.CreateDirectory("data"); 
             string json = JsonSerializer.Serialize(items, Options);  //превратить список в текст
-            await File.WriteAllTextAsync(_filePath, json);  //записать текст в файл
+            await File.WriteAllTextAsync(_filePath, json);  
         }
 
         public async Task<IReadOnlyList<T>> GetAllAsync()
