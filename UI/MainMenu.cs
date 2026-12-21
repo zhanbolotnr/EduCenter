@@ -10,12 +10,14 @@ namespace EduCenter.UI
         private readonly StudentMenu _studentMenu;
 
         private readonly PaymentMenu _paymentMenu;
+        private readonly ReportMenu _reportMenu;
 
-        public MainMenu(GroupMenu groupMenu, StudentMenu studentMenu, PaymentMenu paymentMenu)
+        public MainMenu(GroupMenu groupMenu, StudentMenu studentMenu, PaymentMenu paymentMenu, ReportMenu reportMenu)
         {
             _groupMenu = groupMenu;
             _studentMenu = studentMenu;
             _paymentMenu = paymentMenu;
+            _reportMenu = reportMenu;
         }
 
 
@@ -47,7 +49,7 @@ namespace EduCenter.UI
                             await _paymentMenu.RunAsync();
                             break;
                         case 4:
-                            Console.WriteLine("Отчёты: в разработке");
+                            await _reportMenu.RunAsync();
                             break;
 
                         case 0:

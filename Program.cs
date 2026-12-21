@@ -15,11 +15,13 @@ var paymentRepo = new JsonRepository<Payment>("data/payments.json");
 var groupService = new GroupService(groupRepo, studentRepo);
 var studentService = new StudentService(studentRepo, groupRepo, paymentRepo);
 var paymentService = new PaymentService(paymentRepo, studentRepo);
+var reportService = new ReportService(groupRepo, studentRepo, paymentRepo);
 
 // Меню
 var groupMenu = new GroupMenu(groupService, studentService);
 var studentMenu = new StudentMenu(studentService, groupService);
-/*var menu = new MainMenu(groupMenu, studentMenu);*/
 var paymentMenu = new PaymentMenu(paymentService, studentService);
-var menu = new MainMenu(groupMenu, studentMenu, paymentMenu);
+/*var menu = new MainMenu(groupMenu, studentMenu, paymentMenu);*/
+var reportMenu = new ReportMenu(reportService);
+var menu = new MainMenu(groupMenu, studentMenu, paymentMenu, reportMenu);
 await menu.RunAsync();
