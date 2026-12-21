@@ -93,5 +93,18 @@ namespace EduCenter.Services
             if (group == null)
                 throw new NotFoundException($"Группа {student.GroupId} не найдена");
         }
+
+        public async Task<IReadOnlyList<Student>> SearchAsync(string? query, int? groupId)
+        {
+            IEnumerable<Student> result = await GetAllAsync();   // уже по ФИО
+
+            if (!string.IsNullOrWhiteSpace(query))
+                result = result.Where(s => s.FullName.Contains(query.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (groupId != null)
+                result = result.Where(s => s.GroupId == groupId);
+
+            return result.ToList();
+        }
     }
 }

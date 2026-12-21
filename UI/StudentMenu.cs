@@ -25,6 +25,7 @@ namespace EduCenter.UI
                 Console.WriteLine("2. Добавить");
                 Console.WriteLine("3. Изменить");
                 Console.WriteLine("4. Удалить");
+                Console.WriteLine("5. Поиск");
                 Console.WriteLine("0. Назад");
 
                 int choice = ConsoleHelper.ReadInt("Выберите пункт: ");
@@ -37,6 +38,7 @@ namespace EduCenter.UI
                         case 2: await AddAsync(); break;
                         case 3: await EditAsync(); break;
                         case 4: await DeleteAsync(); break;
+                        case 5: await SearchAsync(); break;
                         case 0: return;
                         default: Console.WriteLine("Нет такого пункта"); break;
                     }
@@ -51,8 +53,7 @@ namespace EduCenter.UI
                 }
             }
         }
-
-        private async Task ShowAllAsync()
+        /*private async Task ShowAllAsync()
         {
             var students = await _students.GetAllAsync();   
             var groups = await _groups.GetAllAsync();
@@ -71,7 +72,7 @@ namespace EduCenter.UI
 
                 Console.WriteLine($"{s.Id}. {s.FullName} | {s.Phone} | {groupName} | {status}");
             }
-        }
+        }*/
 
         private async Task AddAsync()
         {
@@ -127,6 +128,41 @@ namespace EduCenter.UI
 
             await _students.DeleteAsync(id);
             Console.WriteLine("Студент удалён");
+        }
+        private async Task ShowAllAsync()
+        {
+            var students = await _students.GetAllAsync();
+            await PrintAsync(students);
+        }
+
+        private async Task SearchAsync()
+        {
+            Console.Write("Часть ФИО (Enter — все): ");
+            string? query = Console.ReadLine();
+            int? groupId = ConsoleHelper.ReadNullableInt("Id группы (Enter — все): ");
+
+            var students = await _students.SearchAsync(query, groupId);
+            await PrintAsync(students);
+        }
+
+        private async Task PrintAsync(IReadOnlyList<Student> students)
+        {
+            if (students.Count == 0)
+            {
+                Console.WriteLine("Студенты не найдены");
+                return;
+            }
+
+            var groups = await _groups.GetAllAsync();
+
+            foreach (var s in students)
+            {
+                var group = groups.FirstOrDefault(g => g.Id == s.GroupId);
+                string groupName = group?.Name ?? "—";
+                string status = s.IsActive ? "активен" : "неактивен";
+
+                Console.WriteLine($"{s.Id}. {s.FullName} | {s.Phone} | {groupName} | {status}");
+            }
         }
     }
 }

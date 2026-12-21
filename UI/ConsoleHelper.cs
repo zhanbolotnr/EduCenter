@@ -128,5 +128,21 @@ namespace EduCenter.UI
                 Console.WriteLine("Введите целое число");
             }
         }
+        public static int? ReadNullableInt(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string? text = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(text))
+                    return null;             // Enter: без фильтра
+
+                if (int.TryParse(text, out int value))
+                    return value;
+
+                Console.WriteLine("Введите целое число");
+            }
+        }
     }
 }
