@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace EduCenter.Exceptions
+﻿namespace EduCenter.Exceptions
 {
     public class ValidationException : Exception
     {
