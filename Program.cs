@@ -21,7 +21,6 @@ var reportService = new ReportService(groupRepo, studentRepo, paymentRepo);
 var groupMenu = new GroupMenu(groupService, studentService);
 var studentMenu = new StudentMenu(studentService, groupService);
 var paymentMenu = new PaymentMenu(paymentService, studentService);
-/*var menu = new MainMenu(groupMenu, studentMenu, paymentMenu);*/
 var reportMenu = new ReportMenu(reportService);
 var menu = new MainMenu(groupMenu, studentMenu, paymentMenu, reportMenu);
 await menu.RunAsync();

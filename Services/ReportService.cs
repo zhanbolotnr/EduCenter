@@ -41,7 +41,7 @@ namespace EduCenter.Services
                         .Where(p => p.StudentId == s.Id && p.Year == year && p.Month == month)
                         .Sum(p => p.Amount);
 
-                    return new DebtorRow(s.FullName, group?.Name ?? "—", fee - paid);
+                    return new DebtorRow(s.FullName, group?.Name ?? "—", paid, fee - paid);
                 })
                 .Where(r => r.Debt > 0)
                 .OrderByDescending(r => r.Debt)

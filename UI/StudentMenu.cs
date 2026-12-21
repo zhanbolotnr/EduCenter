@@ -53,26 +53,6 @@ namespace EduCenter.UI
                 }
             }
         }
-        /*private async Task ShowAllAsync()
-        {
-            var students = await _students.GetAllAsync();   
-            var groups = await _groups.GetAllAsync();
-
-            if (students.Count == 0)
-            {
-                Console.WriteLine("Студентов пока нет");
-                return;
-            }
-
-            foreach (var s in students)
-            {
-                var group = groups.FirstOrDefault(g => g.Id == s.GroupId);
-                string groupName = group?.Name ?? "—";
-                string status = s.IsActive ? "активен" : "неактивен";
-
-                Console.WriteLine($"{s.Id}. {s.FullName} | {s.Phone} | {groupName} | {status}");
-            }
-        }*/
 
         private async Task AddAsync()
         {

@@ -58,7 +58,7 @@ namespace EduCenter.UI
             int n = 1;
             foreach (var r in rows)
             {
-                Console.WriteLine($"{n}. {r.FullName} | {r.GroupName} | долг {r.Debt} сом");
+                Console.WriteLine($"{n}. {r.FullName} | {r.GroupName} | оплачено {r.Paid} | долг {r.Debt} сом");
                 n++;
             }
 
@@ -77,12 +77,12 @@ namespace EduCenter.UI
                 Console.WriteLine("Оплат за этот месяц нет");
                 return;
             }
+            Console.WriteLine($"Доход за {month:00}.{year}: {rows.Sum(r => r.Total)} сом");
 
-            Console.WriteLine($"Доход за {month:00}.{year}:");
             foreach (var r in rows)
+            {
                 Console.WriteLine($"{r.GroupName} | оплат: {r.Count} | {r.Total} сом");
-
-            Console.WriteLine($"Итого: {rows.Sum(r => r.Count)} оплат на {rows.Sum(r => r.Total)} сом");
+            }
         }
     }
 }

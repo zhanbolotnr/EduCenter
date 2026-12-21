@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace EduCenter.UI
+﻿namespace EduCenter.UI
 {
         public class MainMenu
     {
